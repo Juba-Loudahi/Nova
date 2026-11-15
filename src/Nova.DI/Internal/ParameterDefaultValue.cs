@@ -13,18 +13,18 @@ internal static class ParameterDefaultValue
         }
 
         value = parameter.DefaultValue;
-        Type type = parameter.ParameterType;
-        Type? nullableUnderlying = Nullable.GetUnderlyingType(type);
-        Type underlying = nullableUnderlying ?? type;
+        var type = parameter.ParameterType;
+        var underlying = Nullable.GetUnderlyingType(type) ?? type;
 
-        if (value is null)
+        if (value is null || value is DBNull || value is Missing)
         {
-            if (type.IsValueType && nullableUnderlying is null)
-            {
-                value = Activator.CreateInstance(type);
-            }
+            value = type.IsValueType && Nullable.GetUnderlyingType(type) is null
+                ? Activator.CreateInstance(type)
+                : null;
+            return true;
         }
-        else if (underlying.IsEnum)
+
+        if (underlying.IsEnum && value.GetType() != underlying)
         {
             value = Enum.ToObject(underlying, value);
         }

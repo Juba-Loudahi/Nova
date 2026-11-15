@@ -3,14 +3,14 @@ namespace Nova.DI.Internal;
 internal sealed class EnumerableCallSite : ServiceCallSite
 {
     public EnumerableCallSite(Type itemType, ServiceCallSite[] items)
-        : this(typeof(IEnumerable<>).MakeGenericType(itemType), itemType, items)
+        : this(ResultCache.None(typeof(IEnumerable<>).MakeGenericType(itemType)), itemType, items)
     {
     }
 
-    private EnumerableCallSite(Type serviceType, Type itemType, ServiceCallSite[] items)
-        : base(ResultCache.None(serviceType))
+    public EnumerableCallSite(ResultCache cache, Type itemType, ServiceCallSite[] items)
+        : base(cache)
     {
-        ServiceType = serviceType;
+        ServiceType = typeof(IEnumerable<>).MakeGenericType(itemType);
         ItemType = itemType;
         Items = items;
     }
