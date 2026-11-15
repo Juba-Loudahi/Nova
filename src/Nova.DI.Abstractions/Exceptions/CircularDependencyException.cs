@@ -7,7 +7,7 @@ public sealed class CircularDependencyException : DependencyInjectionException
     public CircularDependencyException(IReadOnlyList<Type> path)
         : base(BuildMessage(path))
     {
-        Path = Array.AsReadOnly(path.ToArray());
+        Path = path;
     }
 
     public IReadOnlyList<Type> Path { get; }
@@ -15,8 +15,7 @@ public sealed class CircularDependencyException : DependencyInjectionException
     private static string BuildMessage(IReadOnlyList<Type> path)
     {
         ArgumentNullException.ThrowIfNull(path);
-
-        return $"A circular dependency was detected: {string.Join(" -> ", path.Select(TypeNameHelper.GetDisplayName))}. " +
-            "Extract the behaviour these services share into a third service that they can all depend on.";
+        var chain = string.Join(" -> ", path.Select(TypeNames.Of));
+        return $"A circular dependency was detected: {chain}. No construction order exists for this graph. Extract the logic both services need into a third service that they both depend on.";
     }
 }

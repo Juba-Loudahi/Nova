@@ -1,12 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>Nova.DI</RootNamespace>
+    <PackageId>Nova.DI.Abstractions</PackageId>
+    <Description>Registration contracts for the Nova.DI dependency injection container.</Description>
   </PropertyGroup>
-
   <ItemGroup>
     <InternalsVisibleTo Include="Nova.DI" />
     <InternalsVisibleTo Include="Nova.DI.Tests" />
   </ItemGroup>
-
 </Project>

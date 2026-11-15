@@ -6,6 +6,19 @@ public sealed class ServiceCollection : IServiceCollection
 {
     private readonly List<ServiceDescriptor> _descriptors = [];
 
+    public ServiceCollection()
+    {
+    }
+
+    public ServiceCollection(IEnumerable<ServiceDescriptor> descriptors)
+    {
+        ArgumentNullException.ThrowIfNull(descriptors);
+        foreach (var descriptor in descriptors)
+        {
+            Add(descriptor);
+        }
+    }
+
     public int Count => _descriptors.Count;
 
     public bool IsReadOnly { get; private set; }
@@ -70,7 +83,7 @@ public sealed class ServiceCollection : IServiceCollection
         if (IsReadOnly)
         {
             throw new InvalidOperationException(
-                "The service collection is read-only: the container has already been built. Register every service before calling BuildServiceProvider().");
+                "The service collection is locked: a container has already been built from it. Register every service before calling BuildServiceProvider().");
         }
     }
 }

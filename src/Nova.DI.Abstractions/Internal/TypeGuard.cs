@@ -4,13 +4,10 @@ internal static class TypeGuard
 {
     public static void EnsureValidImplementation(Type serviceType, Type implementationType)
     {
-        string implementationName = TypeNameHelper.GetDisplayName(implementationType);
-        string serviceName = TypeNameHelper.GetDisplayName(serviceType);
-
         if (implementationType.IsAbstract || implementationType.IsInterface)
         {
             throw new ArgumentException(
-                $"'{implementationName}' cannot be used as an implementation: it is abstract or an interface and cannot be instantiated.",
+                $"'{TypeNames.Of(implementationType)}' is abstract or an interface and cannot be instantiated as an implementation of '{TypeNames.Of(serviceType)}'.",
                 nameof(implementationType));
         }
 
@@ -19,56 +16,49 @@ internal static class TypeGuard
             if (!implementationType.IsGenericTypeDefinition)
             {
                 throw new ArgumentException(
-                    $"The open generic service '{serviceName}' requires an open generic implementation, but '{implementationName}' is not.",
+                    $"The open generic service '{TypeNames.Of(serviceType)}' requires an open generic implementation, but '{TypeNames.Of(implementationType)}' is not one.",
                     nameof(implementationType));
             }
 
             if (serviceType.GetGenericArguments().Length != implementationType.GetGenericArguments().Length)
             {
                 throw new ArgumentException(
-                    $"'{implementationName}' and '{serviceName}' do not have the same number of generic type parameters.",
+                    $"'{TypeNames.Of(implementationType)}' and '{TypeNames.Of(serviceType)}' do not declare the same number of type parameters.",
                     nameof(implementationType));
             }
 
             if (!ImplementsOpenGeneric(implementationType, serviceType))
             {
                 throw new ArgumentException(
-                    $"'{implementationName}' does not implement '{serviceName}'.",
+                    $"'{TypeNames.Of(implementationType)}' does not implement '{TypeNames.Of(serviceType)}'.",
                     nameof(implementationType));
             }
 
             return;
         }
 
-        if (serviceType.ContainsGenericParameters)
-        {
-            throw new ArgumentException(
-                $"'{serviceName}' contains unresolved generic parameters and is not a generic type definition.",
-                nameof(serviceType));
-        }
-
         if (implementationType.ContainsGenericParameters)
         {
             throw new ArgumentException(
-                $"'{implementationName}' contains unresolved generic parameters, but the service '{serviceName}' is not an open generic type.",
+                $"'{TypeNames.Of(implementationType)}' is an open generic type and cannot implement the closed service '{TypeNames.Of(serviceType)}'.",
                 nameof(implementationType));
         }
 
         if (!serviceType.IsAssignableFrom(implementationType))
         {
             throw new ArgumentException(
-                $"'{implementationName}' is not assignable to '{serviceName}'.",
+                $"'{TypeNames.Of(implementationType)}' cannot be assigned to '{TypeNames.Of(serviceType)}'.",
                 nameof(implementationType));
         }
     }
 
-    private static bool ImplementsOpenGeneric(Type implementation, Type openService)
+    internal static bool ImplementsOpenGeneric(Type implementation, Type openService)
     {
         if (openService.IsInterface)
         {
-            foreach (Type contract in implementation.GetInterfaces())
+            foreach (var candidate in implementation.GetInterfaces())
             {
-                if (contract.IsGenericType && contract.GetGenericTypeDefinition() == openService)
+                if (candidate.IsGenericType && candidate.GetGenericTypeDefinition() == openService)
                 {
                     return true;
                 }
@@ -77,7 +67,7 @@ internal static class TypeGuard
             return false;
         }
 
-        for (Type? current = implementation; current is not null; current = current.BaseType)
+        for (var current = implementation; current is not null; current = current.BaseType)
         {
             if (current.IsGenericType && current.GetGenericTypeDefinition() == openService)
             {
