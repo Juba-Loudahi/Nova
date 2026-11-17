@@ -1,12 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Nova.DI</RootNamespace>
+    <PackageId>Nova.DI</PackageId>
+    <Description>A fast, validating, diagnosable dependency injection container for .NET.</Description>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nova.DI.Abstractions\Nova.DI.Abstractions.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <InternalsVisibleTo Include="Nova.DI.Tests" />
     <InternalsVisibleTo Include="Nova.DI.Benchmarks" />
   </ItemGroup>
-
 </Project>
