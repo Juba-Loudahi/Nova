@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova.DI Benchmark</title>
+  <meta name="description" content="Nova.DI face à Microsoft.Extensions.DependencyInjection : performances, démarrage, robustesse et diagnostics, mesurés.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ccircle cx='16' cy='9' r='3.2' fill='white'/%3E%3Ccircle cx='9' cy='22' r='3.2' fill='white'/%3E%3Ccircle cx='23' cy='22' r='3.2' fill='white'/%3E%3Cpath d='M16 9 9 22M16 9l7 13' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"></rect><path d="M16 9 9 22M16 9l7 13"></path><circle cx="16" cy="9" r="3.2"></circle><circle cx="9" cy="22" r="3.2"></circle><circle cx="23" cy="22" r="3.2"></circle></svg>
+      <div>
+        <h1>Nova.DI</h1>
+        <p class="subtitle">Comparatif mesuré face à Microsoft.Extensions.DependencyInjection</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="run-quick" type="button">Lancer les mesures</button>
+      <button class="btn" id="run-full" type="button" title="Plus d'échantillons, plus long (2 à 4 minutes)">Mesures complètes</button>
+      <a class="btn" id="export" href="/api/export">Exporter en HTML</a>
+      <button class="btn icon" id="theme" type="button" aria-label="Changer de thème">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="runbar" id="runbar" hidden>
+    <div class="runbar-text"><span id="run-step">Préparation…</span><span id="run-count"></span></div>
+    <div class="progress"><div class="progress-fill" id="run-progress"></div></div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#synthese" data-tab="synthese">Synthèse</a>
+    <a href="#performance" data-tab="performance">Performance</a>
+    <a href="#demarrage" data-tab="demarrage">Démarrage</a>
+    <a href="#robustesse" data-tab="robustesse">Robustesse</a>
+    <a href="#radiographie" data-tab="radiographie">Radiographie</a>
+    <a href="#fonctionnalites" data-tab="fonctionnalites">Fonctionnalités</a>
+    <a href="#qualite" data-tab="qualite">Qualité</a>
+  </nav>
+
+  <main id="app">
+    <div class="loading">Chargement des résultats…</div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
