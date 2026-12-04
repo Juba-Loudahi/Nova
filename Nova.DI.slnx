@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Nova.DI.Benchmarks/Nova.DI.Benchmarks.csproj" />
+    <Project Path="benchmarks/Nova.DI.Comparison/Nova.DI.Comparison.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Nova.DI.Samples.Console/Nova.DI.Samples.Console.csproj" />
+    <Project Path="samples/Nova.DI.Samples.WebApi/Nova.DI.Samples.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Nova.DI.Abstractions/Nova.DI.Abstractions.csproj" />
+    <Project Path="src/Nova.DI.Interop/Nova.DI.Interop.csproj" />
+    <Project Path="src/Nova.DI/Nova.DI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nova.DI.Specification.Tests/Nova.DI.Specification.Tests.csproj" />
+    <Project Path="tests/Nova.DI.Tests/Nova.DI.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Nova.DI.Dashboard/Nova.DI.Dashboard.csproj" />
+  </Folder>
+</Solution>

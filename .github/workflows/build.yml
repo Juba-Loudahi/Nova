@@ -1,0 +1,48 @@
+﻿name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet restore Nova.DI.slnx
+      - run: dotnet build Nova.DI.slnx -c Release --no-restore
+      - run: dotnet test tests/Nova.DI.Tests -c Release --no-build --logger trx
+      - run: dotnet test tests/Nova.DI.Specification.Tests -c Release --no-build --logger trx
+      - run: dotnet pack src/Nova.DI.Abstractions -c Release --no-build -o artifacts/packages
+      - run: dotnet pack src/Nova.DI -c Release --no-build -o artifacts/packages
+      - run: dotnet pack src/Nova.DI.Interop -c Release --no-build -o artifacts/packages
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: packages
+          path: artifacts/packages
+
+  dashboard:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/Nova.DI.Tests -c Release --logger trx
+      - run: dotnet test tests/Nova.DI.Specification.Tests -c Release --logger trx
+      - run: dotnet run -c Release --project tools/Nova.DI.Dashboard -- --export artifacts/nova-di-dashboard.html --profile quick
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: artifacts/nova-di-dashboard.html

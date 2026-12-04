@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Nova.DI.Dashboard</RootNamespace>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Nova.DI.Interop\Nova.DI.Interop.csproj" />
+    <ProjectReference Include="..\..\benchmarks\Nova.DI.Comparison\Nova.DI.Comparison.csproj" />
+  </ItemGroup>
+</Project>
